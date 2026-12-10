@@ -30,8 +30,8 @@ export default function BranchProfile() {
             <dt>الحالة</dt><dd>{label(BRANCH_STATUSES, branch.status)}</dd>
             <dt>سعر التوصيل (الاستلام)</dt><dd>{fmtMoney(branch.delivery_price)}</dd>
             <dt>العنوان</dt><dd>{branch.address_details || '—'}</dd>
-            <dt>المدينة</dt><dd>{branch.city_id ? `مدينة #${branch.city_id}` : '—'}</dd>
-            <dt>المديرية</dt><dd>{branch.district_id ? `مديرية #${branch.district_id}` : '—'}</dd>
+            <dt>المدينة</dt><dd>{branch.city?.name_ar || branch.city?.name || (branch.city_id ? `مدينة #${branch.city_id}` : '—')}</dd>
+            <dt>المديرية</dt><dd>{branch.district?.name_ar || branch.district?.name || (branch.district_id ? `مديرية #${branch.district_id}` : '—')}</dd>
             <dt>الإحداثيات</dt><dd>{branch.latitude != null && branch.longitude != null ? `${branch.latitude}, ${branch.longitude}` : '—'}</dd>
             <dt>مدير الفرع (موظف)</dt><dd>{branch.manager_employee_id ? `موظف #${branch.manager_employee_id}` : '—'}</dd>
           </dl>
